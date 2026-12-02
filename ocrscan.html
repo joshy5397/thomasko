@@ -977,13 +977,11 @@
     return items;
   }
 
-  // ചതുര ഐക്കണുകളെ (■) മലയാളം അക്ഷരങ്ങളായി തെറ്റിദ്ധരിക്കുന്നത് തടയാനുള്ള ഫിൽട്ടർ
   function isIconNoise(text, bbox) {
     const w = bbox.x1 - bbox.x0;
     const h = bbox.y1 - bbox.y0;
     if (h <= 0) return true;
     const ratio = w / h;
-    // ഒറ്റ അക്ഷരമോ ചിഹ്നമോ ഏകദേശം സമചതുരമാണെങ്കിൽ (■ പോലുള്ള ബുള്ളറ്റ് ഐക്കൺ) ഒഴിവാക്കുന്നു
     if (text.length <= 2 && ratio > 0.85 && ratio < 1.25 && /[\u0D00-\u0D7F]/.test(text)) {
       return true;
     }
@@ -1060,7 +1058,7 @@
         });
 
         if (useOcr && worker) {
-          updateOcrProgress(`പേജ് ${i + 1} / ${pagesList.length} വായിക്കുന്നു (OCR)...`, 0);
+          updateOcrProgress(`പേജ് ${i + 1} / ${pagesList.length} വായിക്കുന്നു (High-Accuracy OCR)...`, 0);
           
           const { ocrDataUrl, scaleFactor } = await createUpscaledImageForOcr(dataUrl);
           const ocrResult = await worker.recognize(ocrDataUrl, {}, { blocks: true });
